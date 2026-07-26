@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Now | Citiport Sydney Shuttle</title>
+<meta name="description" content="Book your Citiport shuttle in three quick steps. Get an instant fare estimate, then pay online or pay your driver — EFTPOS available.">
+<link rel="canonical" href="https://welcometothenextlevel.github.io/citiport/book.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book Now | Citiport Sydney Shuttle">
+<meta property="og:description" content="Three quick steps to book your Sydney airport, cruise or NDIS transfer.">
+<meta property="og:image" content="./assets/img/hero-van1.jpg">
+<meta property="og:url" content="https://welcometothenextlevel.github.io/citiport/book.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14345C">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Citiport",
+  "image": "https://welcometothenextlevel.github.io/citiport/assets/img/hero-van1.jpg",
+  "url": "https://welcometothenextlevel.github.io/citiport/",
+  "telephone": "+61410590337",
+  "priceRange": "$$",
+  "areaServed": {"@type": "City", "name": "Sydney"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Sydney", "addressRegion": "NSW", "addressCountry": "AU"},
+  "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59"}
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="nav-scrim"></div>
+
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary">
+    <a class="brand" href="./index.html" aria-label="Citiport — home">
+      <span class="brand__plate"><img src="./assets/img/logo.jpg" alt="Citiport — seamless shuttle service" width="1320" height="770" style="height:44px;width:auto;"></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="nav-links">
+      <a class="nav-link" href="./index.html">Home</a>
+      <a class="nav-link" href="./services.html">Services</a>
+      <a class="nav-link" href="./fares.html">Fares</a>
+      <a class="nav-link" href="./about.html">About</a>
+      <a class="nav-link" href="./contact.html">Contact</a>
+      <a class="nav-call" href="tel:0410590337" aria-label="Call Citiport on 0410 590 337">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.6 21 3 12.4 3 2c0-.6.4-1 1-1h3.2c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z"/></svg>
+        0410 590 337
+      </a>
+      <a class="btn btn--primary nav-cta" href="./book.html">Book now</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-block: clamp(48px,7vw,88px) var(--s-9);">
+    <div class="container" style="max-width: 760px;">
+      <p class="eyebrow reveal">Book now</p>
+      <h1 class="hero__title reveal" style="color:var(--navy); font-size: var(--fs-h1);">Book your ride in three steps.</h1>
+      <p class="sec-lead reveal">Takes about two minutes. Nothing is charged until you choose to pay.</p>
+
+      <ol class="booking-progress" aria-label="Booking steps">
+        <li data-step="1" class="is-active"><span class="booking-progress__num">1</span><span class="booking-progress__label">Trip</span></li>
+        <li data-step="2"><span class="booking-progress__num">2</span><span class="booking-progress__label">Contact</span></li>
+        <li data-step="3"><span class="booking-progress__num">3</span><span class="booking-progress__label">Confirm</span></li>
+      </ol>
+
+      <form id="bookingForm" novalidate>
+
+        <!-- STEP 1 — TRIP DETAILS -->
+        <section class="booking-step is-active" data-step-panel="1" aria-labelledby="step1Title">
+          <h2 id="step1Title" class="sec-title" style="font-size:1.5rem; margin-bottom: var(--s-6);">Trip details</h2>
+
+          <div class="field" style="margin-bottom: var(--s-6);">
+            <label id="tripTypeLabel">Trip type</label>
+            <div class="toggle-pills" role="radiogroup" aria-labelledby="tripTypeLabel">
+              <button type="button" class="is-active" data-trip-type="oneway" aria-pressed="true">One-way</button>
+              <button type="button" data-trip-type="return" aria-pressed="false">Return</button>
+            </div>
+            <input type="hidden" id="tripType" name="tripType" value="oneway">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="pickupArea">Pickup area</label>
+              <select id="pickupArea" name="pickupArea" required>
+                <option value="">Select pickup area</option>
+                <option value="cbd">Sydney CBD</option>
+                <option value="eastern">Eastern Suburbs (Bondi, Coogee)</option>
+                <option value="innerwest">Inner West</option>
+                <option value="northshore">North Shore &amp; Chatswood</option>
+                <option value="western">Western Sydney &amp; Parramatta</option>
+                <option value="airport">Sydney Airport (T1/T2/T3)</option>
+                <option value="circularquay">Circular Quay Cruise Terminal</option>
+                <option value="whitebay">White Bay Cruise Terminal</option>
+                <option value="other">Other Sydney suburb</option>
+              </select>
+              <span class="field-error">Please select a pickup area.</span>
+            </div>
+            <div class="field">
+              <label for="pickupAddress">Pickup address</label>
+              <input type="text" id="pickupAddress" name="pickupAddress" placeholder="Street and suburb" required>
+              <span class="field-error">Please enter your pickup address.</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="dropoffArea">Drop-off area</label>
+              <select id="dropoffArea" name="dropoffArea" required>
+                <option value="">Select drop-off area</option>
+                <option value="cbd">Sydney CBD</option>
+                <option value="eastern">Eastern Suburbs (Bondi, Coogee)</option>
+                <option value="innerwest">Inner West</option>
+                <option value="northshore">North Shore &amp; Chatswood</option>
+                <option value="western">Western Sydney &amp; Parramatta</option>
+                <option value="airport">Sydney Airport (T1/T2/T3)</option>
+                <option value="circularquay">Circular Quay Cruise Terminal</option>
+                <option value="whitebay">White Bay Cruise Terminal</option>
+                <option value="other">Other Sydney suburb</option>
+              </select>
+              <span class="field-error">Please select a drop-off area.</span>
+            </div>
+            <div class="field">
+              <label for="dropoffAddress">Drop-off address</label>
+              <input type="text" id="dropoffAddress" name="dropoffAddress" placeholder="Street and suburb" required>
+              <span class="field-error">Please enter your drop-off address.</span>
+            </div>
+          </div>
+
+          <div class="field" id="flightNumberField" hidden>
+            <label for="flightNumber">Flight number (if flying)</label>
+            <input type="text" id="flightNumber" name="flightNumber" placeholder="e.g. QF12">
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="tripDate">Date</label>
+              <input type="date" id="tripDate" name="tripDate" required>
+              <span class="field-error">Please choose a date.</span>
+            </div>
+            <div class="field">
+              <label for="tripTime">Time</label>
+              <input type="time" id="tripTime" name="tripTime" required>
+              <span class="field-error">Please choose a time.</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="passengers">Passengers</label>
+              <input type="number" id="passengers" name="passengers" min="1" max="11" value="1" required>
+            </div>
+            <div class="field">
+              <label for="luggage">Luggage (bags)</label>
+              <input type="number" id="luggage" name="luggage" min="0" max="11" value="0">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="childSeats">Child seats</label>
+              <input type="number" id="childSeats" name="childSeats" min="0" max="4" value="0">
+            </div>
+            <div class="field" style="justify-content:flex-end; flex-direction:row; align-items:center; display:flex; gap: var(--s-3);">
+              <input type="checkbox" id="ndisBooking" name="ndisBooking" style="width:20px;height:20px;min-height:0;">
+              <label for="ndisBooking" style="text-transform:none; letter-spacing:0; font-size:0.95rem; font-weight:500;">This is an NDIS booking</label>
+            </div>
+          </div>
+
+          <div class="booking-actions booking-actions--end">
+            <button type="button" class="btn btn--primary" data-next-step>Continue <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </section>
+
+        <!-- STEP 2 — CONTACT DETAILS -->
+        <section class="booking-step" data-step-panel="2" aria-labelledby="step2Title">
+          <h2 id="step2Title" class="sec-title" style="font-size:1.5rem; margin-bottom: var(--s-6);">Contact details</h2>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="contactName" autocomplete="name" required>
+              <span class="field-error">Please enter your name.</span>
+            </div>
+            <div class="field">
+              <label for="contactPhone">Phone</label>
+              <input type="tel" id="contactPhone" name="contactPhone" autocomplete="tel" required>
+              <span class="field-error">Please enter your phone number.</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="contactEmail">Email</label>
+            <input type="email" id="contactEmail" name="contactEmail" autocomplete="email" required>
+            <span class="field-error">Please enter a valid email.</span>
+          </div>
+          <div class="field">
+            <label for="contactInstructions">Special instructions (optional)</label>
+            <textarea id="contactInstructions" name="contactInstructions" placeholder="Gate codes, mobility needs, anything we should know"></textarea>
+          </div>
+
+          <div class="booking-actions">
+            <button type="button" class="btn btn--ghost" data-prev-step>&larr; Back</button>
+            <button type="button" class="btn btn--primary" data-next-step>Continue <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </section>
+
+        <!-- STEP 3 — CONFIRM & PAY -->
+        <section class="booking-step" data-step-panel="3" aria-labelledby="step3Title">
+          <h2 id="step3Title" class="sec-title" style="font-size:1.5rem; margin-bottom: var(--s-6);">Confirm your booking</h2>
+
+          <dl class="booking-summary" id="bookingSummary">
+            <div class="booking-summary__row"><dt>Trip type</dt><dd id="sumTripType">—</dd></div>
+            <div class="booking-summary__row"><dt>Pickup</dt><dd id="sumPickup">—</dd></div>
+            <div class="booking-summary__row"><dt>Drop-off</dt><dd id="sumDropoff">—</dd></div>
+            <div class="booking-summary__row" id="sumFlightRow" hidden><dt>Flight number</dt><dd id="sumFlight">—</dd></div>
+            <div class="booking-summary__row"><dt>Date &amp; time</dt><dd id="sumDateTime">—</dd></div>
+            <div class="booking-summary__row"><dt>Passengers</dt><dd id="sumPax">—</dd></div>
+            <div class="booking-summary__row"><dt>Luggage / child seats</dt><dd id="sumLuggage">—</dd></div>
+            <div class="booking-summary__row" id="sumNdisRow" hidden><dt>NDIS booking</dt><dd id="sumNdis">Yes</dd></div>
+            <div class="booking-summary__row"><dt>Contact</dt><dd id="sumContact">—</dd></div>
+            <div class="booking-summary__row" id="sumInstructionsRow" hidden><dt>Instructions</dt><dd id="sumInstructions">—</dd></div>
+          </dl>
+
+          <div class="fare-estimate">
+            <b id="fareAmount">$—</b>
+            <span>Estimated fare based on your pickup and drop-off areas. Your driver confirms the final price before you travel — always fixed, never surge.</span>
+          </div>
+
+          <div class="pay-options">
+            <button type="button" class="btn btn--primary btn--block" id="payNowBtn">Pay now</button>
+            <button type="submit" class="btn btn--call btn--block" id="requestBookingBtn">Request booking — pay driver</button>
+          </div>
+          <p class="fares-table-note">EFTPOS is available in every vehicle if you choose to pay your driver.</p>
+
+          <!-- Demo payment panel -->
+          <div class="pay-panel" id="payPanel">
+            <h3 class="sec-title" style="font-size:1.2rem;">Pay now</h3>
+            <p class="sec-lead" style="font-size:1rem;" id="payPanelMessage">Setting up secure payment&hellip;</p>
+            <div class="booking-actions booking-actions--end" style="margin-top: var(--s-6);">
+              <button type="button" class="btn btn--ghost" data-back-to-summary>&larr; Back to summary</button>
+            </div>
+          </div>
+
+          <!-- Confirmation panel -->
+          <div class="confirm-panel" id="confirmPanel">
+            <svg class="confirm-panel__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+            <h3 class="sec-title" style="font-size:1.3rem;">Booking request received.</h3>
+            <p class="sec-lead" style="font-size:1rem;">We'll confirm your pickup time shortly by phone or email. Pay your driver on the day — EFTPOS is available in every vehicle.</p>
+            <div class="booking-actions booking-actions--end" style="margin-top: var(--s-6);">
+              <a class="btn btn--ghost" href="./index.html">Back to home</a>
+            </div>
+          </div>
+
+          <div class="booking-actions" id="step3BackRow">
+            <button type="button" class="btn btn--ghost" data-prev-step>&larr; Back</button>
+            <span></span>
+          </div>
+        </section>
+
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html" aria-label="Citiport — home">
+          <span class="brand__plate"><img src="./assets/img/logo.jpg" alt="Citiport — seamless shuttle service" width="1320" height="770" style="height:40px;width:auto;"></span>
+        </a>
+        <p>Seamless airport, cruise and NDIS transport across Sydney — 24 hours a day, 7 days a week.</p>
+        <p class="footer-bsp">Point to Point Transport BSP No. 459249</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="./index.html">Home</a>
+        <a href="./services.html">Services</a>
+        <a href="./fares.html">Fares</a>
+        <a href="./about.html">About</a>
+      </div>
+      <div class="footer-col">
+        <h3>Book</h3>
+        <a href="./book.html">Book now</a>
+        <a href="tel:0410590337">Call 0410 590 337</a>
+        <a href="./contact.html">Contact us</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <a href="tel:0410590337">0410 590 337</a>
+        <a href="mailto:[EMAIL]">[EMAIL]</a>
+        <p>24 hours, 7 days</p>
+        <p>EFTPOS available on board</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Citiport. All rights reserved.</span>
+      <span>ABN [ABN]</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn--call btn--block" href="tel:0410590337">Call 0410 590 337</a>
+  <a class="btn btn--primary btn--block" href="./book.html">Book now</a>
+</div>
+
+<script src="./js/main.js"></script>
+<script src="./js/book.js"></script>
+</body>
+</html>
