@@ -7,22 +7,6 @@
 (function () {
   "use strict";
 
-  /* ------------------------------------------------------------------------
-     REPLACE THESE TWO PLACEHOLDERS TO GO LIVE — see README.md for details.
-     ------------------------------------------------------------------------ */
-
-  // Formspree-style endpoint for "Request booking". While this still
-  // contains square brackets, the form shows a demo confirmation instead of
-  // making a network request. Replace with a real endpoint (e.g.
-  // "https://formspree.io/f/xxxxxxxx") to receive real booking requests.
-  var FORM_ENDPOINT = "[FORM_ENDPOINT]";
-
-  // Stripe Payment Link for "Pay now". While this still contains square
-  // brackets, the button shows an explanatory demo message instead of
-  // opening a payment page. Replace with a real Stripe Payment Link URL
-  // (e.g. "https://buy.stripe.com/xxxxxxxx") to accept real card payments.
-  var STRIPE_PAYMENT_LINK = "[STRIPE_PAYMENT_LINK]";
-
   var form = document.getElementById("bookingForm");
   if (!form) return; // book.js only runs on book.html
 
@@ -229,63 +213,34 @@
     document.getElementById("fareAmount").textContent = fare ? "$" + fare : "$—";
   }
 
-  /* ------------------------------------------------------------------------
-     "Pay now" — clearly a demo, never a fake card form
-     ------------------------------------------------------------------------ */
-  var payNowBtn = document.getElementById("payNowBtn");
-  var payPanel = document.getElementById("payPanel");
-  var payPanelMessage = document.getElementById("payPanelMessage");
   var summaryBlock = document.getElementById("bookingSummary");
 
-  payNowBtn.addEventListener("click", function () {
-    var isLive = STRIPE_PAYMENT_LINK.indexOf("[") !== 0;
-    if (isLive) {
-      window.open(STRIPE_PAYMENT_LINK, "_blank", "noopener");
-      payPanelMessage.textContent = "A secure Stripe payment page has opened in a new tab. Come back here once you've paid.";
-    } else {
-      payPanelMessage.textContent = "Online payment isn't switched on for this demo site yet. In the live version, this button opens a secure Stripe payment page for the estimated fare shown above. Choose “Request booking” instead to test the enquiry flow.";
-    }
-    payPanel.classList.add("is-active");
-    document.getElementById("step3BackRow").hidden = true;
-    [].forEach.call(document.querySelectorAll(".pay-options, .fares-table-note"), function (el) { el.style.display = "none"; });
-  });
-
-  document.getElementById("payPanel").addEventListener("click", function (e) {
-    if (e.target.closest("[data-back-to-summary]")) {
-      payPanel.classList.remove("is-active");
-      document.getElementById("step3BackRow").hidden = false;
-      [].forEach.call(document.querySelectorAll(".pay-options, .fares-table-note"), function (el) { el.style.display = ""; });
-    }
-  });
-
-  /* ------------------------------------------------------------------------
-     "Request booking" — submits to FORM_ENDPOINT (or shows the demo
-     confirmation directly while the placeholder is still in place)
-     ------------------------------------------------------------------------ */
+  /* "Request booking": opens WhatsApp with the trip written out; the passenger presses send there. */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!validateStep(2)) { showStep(2); return; }
+    populateSummary();
 
-    var confirmPanel = document.getElementById("confirmPanel");
-    var isLive = FORM_ENDPOINT.indexOf("[") !== 0;
+    var txt = function (id) { return document.getElementById(id).textContent.replace(/ — /g, ", ").trim(); };
+    var row = function (id) { return !document.getElementById(id).hidden; };
+    var lines = ["Hi Citiport, I would like to book a trip.", "",
+      "Trip: " + txt("sumTripType"), "Pickup: " + txt("sumPickup"), "Drop-off: " + txt("sumDropoff"),
+      "When: " + txt("sumDateTime"), "Passengers: " + txt("sumPax"), "Luggage: " + txt("sumLuggage")];
+    if (row("sumFlightRow")) lines.push("Flight: " + txt("sumFlight"));
+    if (row("sumNdisRow")) lines.push("NDIS booking: yes");
+    lines.push("Contact: " + txt("sumContact"));
+    if (row("sumInstructionsRow")) lines.push("Notes: " + txt("sumInstructions"));
+    lines.push("Website estimate: " + txt("fareAmount"));
 
-    function showConfirmed() {
-      summaryBlock.style.display = "none";
-      document.querySelector(".fare-estimate").style.display = "none";
-      document.querySelector(".pay-options").style.display = "none";
-      document.querySelector(".fares-table-note").style.display = "none";
-      document.getElementById("step3BackRow").hidden = true;
-      confirmPanel.classList.add("is-active");
-    }
+    var url = "https://wa.me/61410590337?text=" + encodeURIComponent(lines.join("\n"));
+    var w = window.open(url, "_blank");
+    if (w) { w.opener = null; } else { location.href = url; }
 
-    if (!isLive) {
-      showConfirmed();
-      return;
-    }
-
-    var payload = new FormData(form);
-    fetch(FORM_ENDPOINT, { method: "POST", body: payload, headers: { Accept: "application/json" } })
-      .then(showConfirmed)
-      .catch(showConfirmed);
+    summaryBlock.style.display = "none";
+    document.querySelector(".fare-estimate").style.display = "none";
+    document.querySelector(".pay-options").style.display = "none";
+    document.querySelector(".fares-table-note").style.display = "none";
+    document.getElementById("step3BackRow").hidden = true;
+    document.getElementById("confirmPanel").classList.add("is-active");
   });
 })();
